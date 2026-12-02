@@ -25,3 +25,6 @@
 /checkouts
 /classes
 /target
+
+# puzzle inputs (AoC asks that these not be published)
+resources/*/*-input

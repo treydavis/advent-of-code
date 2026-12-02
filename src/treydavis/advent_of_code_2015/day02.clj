@@ -1,6 +1,6 @@
 (ns treydavis.advent-of-code-2015.day02
-  (:require [clojure.java.io :as io]
-            [clojure.string :as str]))
+  (:require [clojure.string :as str]
+            [treydavis.util :as util]))
 
 ;; --- Day 2: I Was Told There Would Be No Math ---
 
@@ -14,10 +14,7 @@
 ;; A present with dimensions 1x1x10 requires 2*1 + 2*10 + 2*10 = 42 square feet of wrapping paper plus 1 square foot of slack, for a total of 43 square feet.
 ;; All numbers in the elves' list are in feet. How many total square feet of wrapping paper should they order?
 
-(def day02-input
-  (->> (io/resource "2015/day02-input")
-       slurp
-       str/split-lines))
+(def day02-input (util/lines 2015 2))
 
 ;; first, split the dimensions
 (let [dimensions-str "2x3x4"]

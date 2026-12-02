@@ -1,3 +1,6 @@
-# advent-of-code-2021
+# advent-of-code
 
-My solutions to Advent of Code 2021, written in Clojure.
+My Advent of Code solutions, written in Clojure.
+
+- Code: `src/treydavis/advent_of_code_<year>/dayNN.clj`
+- Puzzle inputs: `resources/<year>/dayNN-input`

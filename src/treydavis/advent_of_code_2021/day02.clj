@@ -1,6 +1,6 @@
-(ns treydavis.advent-of-code-2021.day2
-  (:require [clojure.java.io :as io]
-            [clojure.string :as str]))
+(ns treydavis.advent-of-code-2021.day02
+  (:require [clojure.string :as str]
+            [treydavis.util :as util]))
 
 (def sample ["forward 5"
              "down 5"
@@ -8,7 +8,7 @@
              "up 3"
              "down 8"
              "forward 2"])
-(def problem1 (line-seq (io/reader (io/resource "day2-input"))))
+(def problem1 (util/lines 2021 2))
 
 (defn find-position [s]
   (->> s

@@ -1,5 +1,5 @@
 (ns treydavis.advent-of-code-2015.day03
-  (:require [clojure.java.io :as io]))
+  (:require [treydavis.util :as util]))
 
 ;; --- Day 3: Perfectly Spherical Houses in a Vacuum ---
 
@@ -15,7 +15,7 @@
 ;; ^>v< delivers presents to 4 houses in a square, including twice to the house at his starting/ending location.
 ;; ^v^v^v^v^v delivers a bunch of presents to some very lucky children at only 2 houses.
 
-(def day03-input (slurp (io/resource "2015/day03-input")))
+(def day03-input (util/input 2015 3))
 
 (def move-dx { \> [1 0]
               \^ [0 1]

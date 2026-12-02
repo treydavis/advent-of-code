@@ -1,5 +1,5 @@
 (ns treydavis.advent-of-code-2015.day01
-  (:require [clojure.java.io :as io]))
+  (:require [treydavis.util :as util]))
 
 
 ;; Santa is trying to deliver presents in a large apartment building, but he can't find the right floor - the directions he got are a little confusing. He starts on the ground floor (floor 0) and then follows the instructions one character at a time.
@@ -18,7 +18,7 @@
 ;; To what floor do the instructions take Santa?
 
 
-(def day01-input (slurp (io/resource "2015/day01-input")))
+(def day01-input (util/input 2015 1))
 
 (def symbol-lookup
   {\( 1
