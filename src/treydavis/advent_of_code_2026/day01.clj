@@ -5,7 +5,18 @@
 
 ;; Paste puzzle description here.
 
-(def day01-input (util/lines 2026 1))
+(def day01-input (map parse-long (util/lines 2026 1)))
 
-(def example-input
-  [])
+(->> day01-input
+     frequencies
+     (sort-by val >)
+     (take 3)
+     (map key)
+     (reduce *))
+
+(->> day01-input
+     frequencies
+     (sort-by val)
+     (take 3)
+     (map key)
+     (reduce *))
