@@ -1,12 +1,7 @@
 (ns treydavis.advent-of-code-2026.day01
   (:require [treydavis.util :as util]))
 
-;; --- Day 1: ---
-
-;; Paste puzzle description here.
-
 (def day03-input (vec (map vec (util/lines 2026 3))))
-
 (def test-input [[\# \. \# \. \#]
                  [\. \. \. \. \.]
                  [\# \. \# \. \#]

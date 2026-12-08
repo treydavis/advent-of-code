@@ -1,12 +1,6 @@
 (ns treydavis.advent-of-code-2026.day02
   (:require [treydavis.util :as util]))
 
-;; --- Day 1: ---
-
-;; Paste puzzle description here.
-
-
-
 (def day02-input (seq (first (util/lines 2026 2))))
 
 (def roygbv [\r \o \y \g \b \v])
