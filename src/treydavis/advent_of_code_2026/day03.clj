@@ -1,4 +1,4 @@
-(ns treydavis.advent-of-code-2026.day01
+(ns treydavis.advent-of-code-2026.day03
   (:require [treydavis.util :as util]))
 
 (def day03-input (vec (map vec (util/lines 2026 3))))
