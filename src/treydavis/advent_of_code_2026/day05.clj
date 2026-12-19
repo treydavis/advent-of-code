@@ -64,20 +64,15 @@
 (defn apply-ops
   ([a op-name] ((ops op-name) a)))
 
-(defn part-1-solution [buttons]
-  (->>
-   (for [b1 buttons
-         b2 buttons
-         b3 buttons]
-     [[b1 b2 b3]
-      (->> (reduce apply-ops [\0] [b1 b2 b3])
-           (apply str)
-           parse-long)])
-   (map second)
-   (reduce conj #{})
-   (reduce +)))
-
 (defn press-all-buttons [buttons states]
   (set (for [s states
              b buttons]
          (apply-ops s b))))
+
+(defn part-1-solution [buttons]
+  (->> #{[\0]}
+       (iterate (partial press-all-buttons buttons))
+       (#(nth % 3))
+       (map #(parse-long (apply str %)))
+       (reduce conj #{})
+       (reduce +)))
