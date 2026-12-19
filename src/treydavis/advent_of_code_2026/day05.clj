@@ -76,3 +76,8 @@
    (map second)
    (reduce conj #{})
    (reduce +)))
+
+(defn press-all-buttons [buttons states]
+  (set (for [s states
+             b buttons]
+         (apply-ops s b))))
