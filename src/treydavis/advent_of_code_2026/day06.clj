@@ -6,4 +6,4 @@
   (let [[n rest] (str/split (str/trim line) #"-")]
     [n (str/split rest #",")]))
 
-(def day06-input (map parse-line (util/lines 2026 6)))
+(def day06-input (into {} (map parse-line (util/lines 2026 6))))
