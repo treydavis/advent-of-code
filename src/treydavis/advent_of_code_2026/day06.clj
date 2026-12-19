@@ -3,7 +3,7 @@
             [treydavis.util :as util]))
 
 (defn parse-line [line]
-  (let [[n rest] (str/split line #"-")]
+  (let [[n rest] (str/split (str/trim line) #"-")]
     [n (str/split rest #",")]))
 
 (def day06-input (map parse-line (util/lines 2026 6)))
