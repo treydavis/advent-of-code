@@ -80,3 +80,9 @@
        (map #(parse-long (apply str %)))
        (reduce conj #{})
        (reduce +)))
+
+(defn part-2-solution [buttons]
+  (->> #{[\0]}
+       (iterate (partial press-all-buttons buttons))
+       (partition 2 1)
+       (some (fn [[prev curr]] (when (= prev curr) curr)))))
