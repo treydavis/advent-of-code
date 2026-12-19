@@ -62,7 +62,11 @@
    "0->5" (partial replace {\0 \5})})
 
 (defn apply-ops
-  ([a op-name] ((ops op-name) a)))
+  ([a op-name]
+   (let [result ((ops op-name) a)]
+     (if (> (count result) 4)
+       a
+       result))))
 
 (defn press-all-buttons [buttons states]
   (set (for [s states
