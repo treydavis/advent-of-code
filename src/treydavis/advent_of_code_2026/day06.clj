@@ -7,3 +7,6 @@
     [n (str/split rest #",")]))
 
 (def day06-input (into {} (map parse-line (util/lines 2026 6))))
+
+(defn connections [graph ids]
+  (set (mapcat graph ids)))
