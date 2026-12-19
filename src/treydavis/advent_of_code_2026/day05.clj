@@ -85,4 +85,7 @@
   (->> #{[\0]}
        (iterate (partial press-all-buttons buttons))
        (partition 2 1)
-       (some (fn [[prev curr]] (when (= prev curr) curr)))))
+       (some (fn [[prev curr]] (when (= prev curr) curr)))
+       (map #(parse-long (apply str %)))
+       (reduce conj #{})
+       (reduce +)))
