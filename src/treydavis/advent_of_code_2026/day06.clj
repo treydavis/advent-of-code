@@ -6,7 +6,15 @@
   (let [[n rest] (str/split (str/trim line) #"-")]
     [n (str/split rest #",")]))
 
-(def day06-input (into {} (map parse-line (util/lines 2026 6))))
+(defn bidirectional-pairs [[a bs]]
+  (mapcat (fn [b] [[a b] [b a]]) bs))
+
+(def day06-input
+  (->> (util/lines 2026 6)
+       (map parse-line)
+       (mapcat bidirectional-pairs)
+       (group-by first)
+       (#(update-vals % (partial mapv second)))))
 
 (defn connections [graph ids]
   (set (mapcat graph ids)))
