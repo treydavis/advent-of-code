@@ -1,2 +1,9 @@
 (ns treydavis.advent-of-code-2026.day06
-  (:require [treydavis.util :as util]))
+  (:require [clojure.string :as str]
+            [treydavis.util :as util]))
+
+(defn parse-line [line]
+  (let [[n rest] (str/split line #"-")]
+    [n (str/split rest #",")]))
+
+(def day06-input (map parse-line (util/lines 2026 6)))
