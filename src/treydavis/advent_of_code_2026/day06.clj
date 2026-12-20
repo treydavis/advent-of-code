@@ -26,7 +26,7 @@
        (map first)
        set))
 
-(defn find-last-id [graph start-ids]
+(defn part-1-solution [graph start-ids]
   (let [all-ids (set (keys graph))
         total (count all-ids)]
     (loop [ids start-ids]
