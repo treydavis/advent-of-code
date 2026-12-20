@@ -18,3 +18,9 @@
 
 (defn connections [graph ids]
   (set (mapcat graph ids)))
+
+(def two-or-three-connection-ids
+  (->> day06-input
+       (filter (fn [[_ v]] (#{2 3} (count v))))
+       (map first)
+       set))
