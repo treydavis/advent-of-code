@@ -20,8 +20,8 @@
 (defn connections [graph ids]
   (set (mapcat graph ids)))
 
-(defn next-connections [graph ids excluded]
-  (set/difference (connections graph ids) excluded))
+(defn next-connections [graph ids]
+  (set/difference (connections graph ids) ids))
 
 (def two-or-three-connection-ids
   (->> day06-input
