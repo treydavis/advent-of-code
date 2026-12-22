@@ -58,11 +58,11 @@
 
 (def column
   (follow-edge day06-input two-or-three-connection-ids
-               corner (first (day06-input corner))))
+               corner (second (day06-input corner))))
 
 (def row
   (follow-edge day06-input two-or-three-connection-ids
-               corner (second (day06-input corner))))
+               corner (first (day06-input corner))))
 
 (defn layers [graph start]
   (loop [result [start]
