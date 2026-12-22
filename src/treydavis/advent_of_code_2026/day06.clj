@@ -63,3 +63,17 @@
 (def row
   (follow-edge day06-input two-or-three-connection-ids
                corner (second (day06-input corner))))
+
+(defn layers [graph start]
+  (loop [result [start]
+         accumulated start]
+    (let [next-ids (set/difference (next-connections graph (peek result))
+                                   accumulated)]
+      (if (empty? next-ids)
+        result
+        (recur (conj result next-ids)
+               (set/union accumulated next-ids))))))
+
+(def row-layers (layers day06-input row))
+
+(def column-layers (layers day06-input column))
