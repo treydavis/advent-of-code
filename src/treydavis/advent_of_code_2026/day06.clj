@@ -36,3 +36,30 @@
       (if (= (count ids) (dec total))
         (first (set/difference all-ids ids))
         (recur (connections graph ids))))))
+
+(defn corner? [graph id]
+  (= 2 (count (graph id))))
+
+(defn follow-edge [graph border corner first-step]
+  (loop [current first-step
+         visited [corner first-step]]
+    (if (corner? graph current)
+      (set visited)
+      (let [[next-id] (->> (graph current)
+                           (filter border)
+                           (remove (set visited)))]
+        (recur next-id (conj visited next-id))))))
+
+(def corner
+  (->> two-or-three-connection-ids
+       (filter #(corner? day06-input %))
+       sort
+       first))
+
+(def column
+  (follow-edge day06-input two-or-three-connection-ids
+               corner (first (day06-input corner))))
+
+(def row
+  (follow-edge day06-input two-or-three-connection-ids
+               corner (second (day06-input corner))))
